@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explode this Balloon (jQuery)</title>
+  <!-- Include jQuery from a CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #balloon {
+      width: 200px;
+      height: 200px;
+      background-color: red;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="balloon"></div>
+
+  <script>
+    $(document).ready(function() {
+      const $balloon = $('#balloon');
+      const colors = ['red', 'green', 'blue'];
+      let currentSize = 200;
+      let colorIndex = 0;
+
+      function updateBalloonStyle() {
+        // Use jQuery's .css() method to update multiple properties
+        $balloon.css({
+          'width': currentSize + 'px',
+          'height': currentSize + 'px',
+          'background-color': colors[colorIndex]
+        });
+      }
+
+      // Click event listener with jQuery
+      $balloon.on('click', function() {
+        currentSize += 10;
+
+        if (currentSize > 420) {
+          currentSize = 200;
+          colorIndex = 0;
+        } else {
+          colorIndex = (colorIndex + 1) % colors.length;
+        }
+        
+        updateBalloonStyle();
+      });
+
+      // Mouse leave event listener with jQuery
+      $balloon.on('mouseout', function() {
+        if (currentSize > 200) {
+          currentSize -= 5;
+          colorIndex = (colorIndex - 1 + colors.length) % colors.length;
+          updateBalloonStyle();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

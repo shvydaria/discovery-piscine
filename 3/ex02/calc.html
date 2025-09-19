@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It's over 9000</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+    .calculator {
+      padding: 20px;
+      border-radius: 8px;
+      background-color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="number"], select {
+      padding: 8px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="submit"] {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="number" id="left-operand" min="0">
+    <select id="operator">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+      <option value="%">%</option>
+    </select>
+    <input type="number" id="right-operand" min="0">
+    <input type="submit" id="submit-btn" value="Try me!">
+  </div>
+
+  <script>
+    setInterval(function() {
+      alert('Please, use me...');
+    }, 30000);
+    document.getElementById('submit-btn').addEventListener('click', function() {
+      const leftInput = document.getElementById('left-operand').value;
+      const rightInput = document.getElementById('right-operand').value;
+      const operator = document.getElementById('operator').value;
+      const leftNum = parseInt(leftInput);
+      const rightNum = parseInt(rightInput);
+      if (isNaN(leftNum) || isNaN(rightNum) || leftNum < 0 || rightNum < 0 || leftInput.includes('.') || rightInput.includes('.')) {
+        alert('Error :(');
+        return;
+      }
+      if ((operator === '/' || operator === '%') && rightNum === 0) {
+        alert("It's over 9000!");
+        console.log("It's over 9000!");
+        return;
+      }
+
+      let result;
+      switch (operator) {
+        case '+':
+          result = leftNum + rightNum;
+          break;
+        case '-':
+          result = leftNum - rightNum;
+          break;
+        case '*':
+          result = leftNum * rightNum;
+          break;
+        case '/':
+          result = leftNum / rightNum;
+          break;
+        case '%':
+          result = leftNum % rightNum;
+          break;
+      }
+      alert(result);
+      console.log(result);
+    });
+  </script>
+
+</body>
+</html>

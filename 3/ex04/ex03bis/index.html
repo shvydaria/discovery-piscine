@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do or Not To Do (jQuery)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+    #ft_list { margin-top: 20px; }
+    .todo-item { background-color: white; padding: 15px; border: 1px solid #ddd; margin-bottom: 5px; cursor: pointer; box-shadow: 0 2px 2px rgba(0,0,0,0.05); }
+    .todo-item:hover { background-color: #f0f0f0; }
+    #new-btn { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+  <!-- jQuery must be included BEFORE todo.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <button id="new-btn">New</button>
+  <div id="ft_list"></div>
+
+  <script src="todo.js"></script>
+</body>
+</html>
